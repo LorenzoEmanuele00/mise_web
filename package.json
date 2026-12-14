@@ -26,6 +26,7 @@
     "@playwright/test": "^1.60.0",
     "@sanity/types": "^5.26.0",
     "@sanity/vision": "^5.26.0",
+    "@sanity/webhook": "^4.0.4",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

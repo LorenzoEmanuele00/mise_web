@@ -20,10 +20,12 @@ export async function POST(req: NextRequest) {
   if (!secret)
     return new Response("Webhook secret not configured", { status: 500 });
 
+  // true: wait for Content Lake eventual consistency, otherwise the pages
+  // could be rebuilt (and cached) with the content from before the change.
   const { body, isValidSignature } = await parseBody<{ _type?: string }>(
     req,
     secret,
-    false,
+    true,
   );
 
   if (!isValidSignature) return new Response("Unauthorized", { status: 401 });

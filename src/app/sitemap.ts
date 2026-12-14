@@ -21,8 +21,16 @@ const STATIC_ROUTES = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [serviziSlugs, postSlugs] = await Promise.all([
-    client.fetch<{ slug: string }[]>(ALL_SERVIZI_SLUGS_QUERY),
-    client.fetch<{ slug: string }[]>(ALL_POST_SLUGS_QUERY),
+    client.fetch<{ slug: string }[]>(
+      ALL_SERVIZI_SLUGS_QUERY,
+      {},
+      { next: { tags: ["servizio"] } },
+    ),
+    client.fetch<{ slug: string }[]>(
+      ALL_POST_SLUGS_QUERY,
+      {},
+      { next: { tags: ["post"] } },
+    ),
   ]);
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map(

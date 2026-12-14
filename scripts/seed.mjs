@@ -40,6 +40,11 @@ if (missing.length > 0) {
 
 const writeToken = env['SANITY_API_WRITE_TOKEN']
 const dataset = env['NEXT_PUBLIC_SANITY_DATASET']
+// The seed overwrites the singletons with demo data.
+if (dataset === 'production' && !process.argv.includes('--force')) {
+  console.error('Seed su "production" bloccato: sovrascrive i contenuti veri. Usa --force solo se è voluto.')
+  process.exit(1)
+}
 console.log(`Seed sul dataset "${dataset}" (da ${envFileName})`)
 
 const client = createClient({
@@ -54,10 +59,11 @@ const tx = client.transaction()
 
 // ─── Settings (singleton) ───────────────────────────────────────────────────
 tx.createOrReplace({
-  _id: 'singleton-settings',
+  // Same id as the Studio editor, so there is a single settings document.
+  _id: 'settings',
   _type: 'settings',
   footerText: 'Confraternita di Misericordia di Gello ODV — Volontariato, soccorso e aggregazione sociale dal 1994.',
-  address: 'Via della Misericordia 12, 56017 Gello (PI)',
+  address: 'Via Vecchia Montanina, 11 - 51100 Pistoia',
   phone: '050 000000',
   email: 'info@misericordiadigello.it',
   emailSC: 'serviziocivile@misericordiadigello.it',
@@ -316,7 +322,7 @@ tx.createOrReplace({
           codice: 'SCU-MGE-26-A',
           titolo: 'Soccorso e assistenza sanitaria',
           posti: 2,
-          sede: 'Sede Misericordia di Gello, Via della Misericordia 12 — 56017 Gello (PI)',
+          sede: 'Sede Misericordia di Gello, Via Vecchia Montanina 11, 51100 Pistoia',
           focus: 'Supporto alle attività di emergenza 118, trasporto sanitario ordinario e assistenza domiciliare agli anziani.',
         },
         {

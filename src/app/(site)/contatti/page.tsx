@@ -9,7 +9,7 @@ import ContactForm from "@/components/forms/ContactForm";
 export const metadata: Metadata = {
   title: "Contatti",
   description:
-    "Indirizzo, telefono, orari sede e modulo di contatto della Misericordia di Gello a San Giuliano Terme (PI).",
+    "Indirizzo, telefono, orari sede e modulo di contatto della Misericordia di Gello a Pistoia.",
 };
 
 export default async function ContattiPage() {

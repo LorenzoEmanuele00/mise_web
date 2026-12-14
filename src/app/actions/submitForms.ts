@@ -4,6 +4,7 @@ import { createClient } from "next-sanity";
 import { z } from "zod";
 import { apiVersion, dataset, projectId } from "@/sanity/env";
 import { checkSpam, VOLUNTEER_AREAS } from "@/lib/forms";
+import { buildSubmission } from "@/lib/submissions";
 
 const writeClient = createClient({
   projectId,
@@ -122,11 +123,9 @@ export async function submitContact(
   }
 
   try {
-    await writeClient.create({
-      _type: "contactSubmission",
-      ...result.data,
-      createdAt: new Date().toISOString(),
-    });
+    await writeClient.create(
+      buildSubmission("contactSubmission", result.data),
+    );
     return { success: true };
   } catch (error) {
     logWriteError("submitContact", error);
@@ -176,14 +175,14 @@ export async function submitScInterest(
   ].filter((l): l is string => l !== null);
 
   try {
-    await writeClient.create({
-      _type: "contactSubmission",
-      nome,
-      email,
-      oggetto,
-      messaggio: messageLines.join("\n"),
-      createdAt: new Date().toISOString(),
-    });
+    await writeClient.create(
+      buildSubmission("contactSubmission", {
+        nome,
+        email,
+        oggetto,
+        messaggio: messageLines.join("\n"),
+      }),
+    );
     return { success: true };
   } catch (error) {
     logWriteError("submitScInterest", error);
@@ -217,11 +216,9 @@ export async function submitVolunteer(
   }
 
   try {
-    await writeClient.create({
-      _type: "volunteerSubmission",
-      ...result.data,
-      createdAt: new Date().toISOString(),
-    });
+    await writeClient.create(
+      buildSubmission("volunteerSubmission", result.data),
+    );
     return { success: true };
   } catch (error) {
     logWriteError("submitVolunteer", error);

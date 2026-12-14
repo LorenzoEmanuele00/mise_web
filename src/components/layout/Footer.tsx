@@ -5,6 +5,7 @@ import Kicker from "@/components/ui/Kicker";
 import LogoMark from "@/components/ui/LogoMark";
 import R2Image from "@/components/ui/R2Image";
 import { NAV_ITEMS } from "@/lib/nav";
+import { footerContacts } from "@/lib/contacts";
 
 interface FooterProps {
   settings: Settings | null;
@@ -12,10 +13,7 @@ interface FooterProps {
 
 export default function Footer({ settings }: FooterProps) {
   const year = new Date().getFullYear();
-  const phone = settings?.phone ?? "050 000 0000";
-  const email = settings?.email ?? "info@misericordiadigello.it";
-  const address = settings?.address ?? "Via di Gello, 12 — 56017 Gello (PI)";
-  const taxCode = settings?.codiceFiscale ?? "00000000000";
+  const { addressLines, phone, email, taxCode } = footerContacts(settings);
   const iban = settings?.iban;
   const logo = settings?.logo;
   const footerText =
@@ -72,17 +70,19 @@ export default function Footer({ settings }: FooterProps) {
               Contatti
             </Kicker>
             <div className="mt-6 body text-bg/70 space-y-0.5">
-              {address.split(/\s*[—–-]\s*/).map((line, i) => (
-                <p key={i}>{line.trim()}</p>
+              {addressLines.map((line) => (
+                <p key={line}>{line}</p>
               ))}
-              <p className="mt-3">
-                <a
-                  href={`tel:${phone.replace(/\s/g, "")}`}
-                  className="text-bg/70 no-underline hover:text-bg transition-colors"
-                >
-                  {phone}
-                </a>
-              </p>
+              {phone && (
+                <p className="mt-3">
+                  <a
+                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    className="text-bg/70 no-underline hover:text-bg transition-colors"
+                  >
+                    {phone}
+                  </a>
+                </p>
+              )}
               <p>
                 <a
                   href={`mailto:${email}`}
@@ -105,10 +105,12 @@ export default function Footer({ settings }: FooterProps) {
                 Pronto soccorso sanitario
               </p>
             </div>
-            <div className="mt-7">
-              <p className="body-sm text-bg/50">Centralino sede</p>
-              <div className="serif text-bg mt-1 text-2xl">{phone}</div>
-            </div>
+            {phone && (
+              <div className="mt-7">
+                <p className="body-sm text-bg/50">Centralino sede</p>
+                <div className="serif text-bg mt-1 text-2xl">{phone}</div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -116,7 +118,8 @@ export default function Footer({ settings }: FooterProps) {
 
         <div className="flex flex-col md:flex-row justify-between gap-4 pt-6">
           <p className="body-sm text-bg/50">
-            © {year} Misericordia di Gello — C.F. {taxCode}
+            © {year} Misericordia di Gello
+            {taxCode ? ` — C.F. ${taxCode}` : ""}
             {iban ? ` · IBAN ${iban}` : ""}
           </p>
         </div>
